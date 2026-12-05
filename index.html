@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Tools Pro – All-in-One PDF Toolkit</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home"><img src="assets/logo.svg" alt="">PDF Tools Pro</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#home">Home</a><a href="#tools">All PDF Tools</a><a href="#features">Features</a>
+      <a href="#about">About</a><a href="#contact">Contact</a>
+      <button class="btn" id="loginBtn">Login / Sign Up</button>
+    </nav>
+  </div>
+</header>
+
+<main id="homeView">
+  <section id="home" class="hero">
+    <h1>Every PDF Tool You Need in One Place</h1>
+    <p>Merge, compress, convert, edit, and secure your PDF documents with ease.</p>
+    <button class="btn primary big" id="heroBtn">Upload PDF</button>
+    <input type="file" id="heroPick" accept=".pdf,application/pdf" multiple hidden>
+    <small>Files stay in your browser. Nothing is uploaded to a server.</small>
+  </section>
+
+  <section id="tools" class="wrap"><div class="grid" id="grid"></div></section>
+
+  <section id="features" class="wrap band">
+    <h2>Why PDF Tools Pro</h2>
+    <div class="cols3">
+      <div><h3>Private by design</h3><p>All processing runs locally in your browser, so your documents never leave your device.</p></div>
+      <div><h3>No sign-up needed</h3><p>Open a tool, add a file, and download the result. No watermarks, no limits.</p></div>
+      <div><h3>Works anywhere</h3><p>A static site that runs on desktop, tablet and phone, and can be hosted on GitHub Pages.</p></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap band">
+    <h2>About</h2>
+    <p>PDF Tools Pro is a free toolkit built with HTML, CSS and vanilla JavaScript on top of pdf-lib, PDF.js, jsPDF and JSZip. Tools marked “Soon” need a backend or extra libraries and are not active yet.</p>
+  </section>
+
+  <section id="contact" class="wrap band">
+    <h2>Contact</h2>
+    <p>Found a bug or want a tool added? Open an issue in this project’s GitHub repository.</p>
+  </section>
+</main>
+
+<main id="toolView" hidden>
+  <div class="wrap narrow">
+    <a class="back" href="#home">← Back to Home</a>
+    <div class="thead"><span class="ico" id="tIco"></span><div><h1 id="tTitle"></h1><p id="tDesc"></p></div></div>
+    <div id="soon" class="banner" hidden></div>
+    <div id="drop" class="drop">
+      <p>Drag &amp; drop files here</p><span>or</span>
+      <button class="btn primary" id="browse">Browse Files</button>
+      <input type="file" id="file" hidden>
+    </div>
+    <ul id="fileList" class="files"></ul>
+    <div id="opts" class="opts"></div>
+    <button class="btn primary big" id="run" disabled>Process</button>
+    <div id="prog" class="prog" hidden><div><i id="bar"></i></div><span id="pct">0%</span></div>
+    <p id="err" class="err" role="alert" hidden></p>
+    <div id="done" class="done" hidden><p id="doneMsg"></p><button class="btn primary big" id="dl">Download Result</button></div>
+  </div>
+</main>
+
+<dialog id="login">
+  <h3>Accounts aren’t available yet</h3>
+  <p>This is a static site with no backend, so there is nothing to sign in to. Every tool works without an account.</p>
+  <button class="btn primary" id="loginClose">Got it</button>
+</dialog>
+<div id="toast" class="toast" hidden></div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 PDF Tools Pro</span>
+    <span><a href="#tools">Tools</a> · <a href="#features">Features</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
